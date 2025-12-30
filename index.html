@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SokoLetu 🇹🇿</title>
+  <style>
+    body { font-family: sans-serif; background: #f9fafb; margin:0; }
+    nav { background: #16a34a; color: white; padding: 1rem; display:flex; justify-content: space-between; align-items:center; }
+    nav a { color:white; margin-left:1rem; text-decoration: none; }
+    main { max-width:1200px; margin:auto; padding:2rem; }
+    h1,h2 { margin:0; }
+    .products { display:grid; grid-template-columns: repeat(auto-fill,minmax(250px,1fr)); gap:1.5rem; }
+    .product { background:white; border-radius:1rem; overflow:hidden; border:1px solid #e5e7eb; box-shadow:0 1px 3px rgba(0,0,0,0.1); }
+    .product img { width:100%; height:200px; object-fit:cover; }
+    .product .content { padding:1rem; }
+    .btn-buy { background:#16a34a; color:white; border:none; padding:0.5rem 1rem; border-radius:0.5rem; cursor:pointer; }
+    .btn-buy:hover { background:#15803d; }
+    .category { position:absolute; top:8px; right:8px; background:white; padding:2px 6px; font-size:0.7rem; border-radius:9999px; font-weight:bold; }
+    .product-img-wrapper { position:relative; }
+    input[type=text] { width:100%; padding:0.5rem; margin-bottom:1rem; border-radius:0.5rem; border:1px solid #d1d5db; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1>SokoLetu 🇹🇿</h1>
+    <div>
+      <a href="#">Ingia</a>
+      <a href="#">Uza Bidhaa</a>
+    </div>
+  </nav>
+
+  <main>
+    <div style="text-align:center; margin-bottom:2rem;">
+      <h2>Karibu Sokoni</h2>
+      <p>Nunua na uze bidhaa kwa usalama na M-Pesa</p>
+    </div>
+
+    <input type="text" id="search" placeholder="Tafuta bidhaa..." />
+
+    <div class="products" id="product-list">
+    </div>
+  </main>
+
+  <script>
+    const PRODUCTS = [
+      { id: '1', jina: 'iPhone 13 Pro', bei: 1500000, category: 'Simu', maelezo: 'Simu mpya kabisa', picha: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=80' },
+      { id: '2', jina: 'Viatu vya Nike', bei: 80000, category: 'Mavazi', maelezo: 'Size 42, rangi nyeusi', picha: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80' },
+      { id: '3', jina: 'Sofa la Kisasa', bei: 450000, category: 'Nyumbani', maelezo: 'Sofa la watu watatu', picha: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&q=80' },
+    ];
+
+    const productList = document.getElementById('product-list');
+    const searchInput = document.getElementById('search');
+
+    function renderProducts(products) {
+      productList.innerHTML = '';
+      products.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'product';
+        div.innerHTML = `
+          <div class="product-img-wrapper">
+            <img src="${p.picha}" alt="${p.jina}">
+            <span class="category">${p.category}</span>
+          </div>
+          <div class="content">
+            <h3>${p.jina}</h3>
+            <p>${p.maelezo}</p>
+            <p><strong>TZS ${p.bei.toLocaleString()}</strong></p>
+            <button class="btn-buy" onclick="buyProduct('${p.jina}', ${p.bei})">Nunua</button>
+          </div>
+        `;
+        productList.appendChild(div);
+      });
+    }
+
+    function buyProduct(name, price) {
+      const phone = prompt(`Weka namba ya simu ya M-Pesa (07...) kwa ${name} TZS ${price.toLocaleString()}`);
+      if(phone) alert(`Ombi la malipo la TZS ${price.toLocaleString()} limeituma kwa ${phone}. Tafadhali weka PIN!`);
+    }
+
+    searchInput.addEventListener('input', () => {
+      const text = searchInput.value.toLowerCase();
+      renderProducts(PRODUCTS.filter(p => p.jina.toLowerCase().includes(text)));
+    });
+
+    renderProducts(PRODUCTS);
+  </script>
+
+</body>
+</html>
